@@ -91,3 +91,13 @@ datos/gso.db      base de datos (se crea sola al iniciar)
 - La sesión se cierra sola tras **60 minutos sin actividad** (se cambia con la variable `GSO_MINUTOS_SESION`).
 - Los formularios llevan un código de verificación que impide que otra página web envíe acciones en nombre del usuario.
 - Si se elimina un usuario o se le cambia el rol, el cambio se aplica de inmediato aunque tenga la sesión abierta.
+
+## Ejecutarlo desde GitHub (sin instalar nada)
+
+1. En la página del repositorio, botón verde **Code → Codespaces → Create codespace on main**.
+2. Esperar 1 o 2 minutos: se instalan las dependencias y el sistema se inicia solo.
+3. Se abre una pestaña con GSO (o, en la pestaña **Ports**, clic en el globo del puerto **5000**).
+4. Ingresar con **Admin / Admin**.
+
+Si el sistema no arrancó solo, escribir en la terminal: `GSO_SIN_NAVEGADOR=1 python app.py`.
+Los datos quedan guardados mientras exista el codespace; al borrarlo se pierden.
