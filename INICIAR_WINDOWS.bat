@@ -39,8 +39,26 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b
   )
-  ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul
-  ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+)
+
+rem --- Instalar dependencias si faltan (primero sin internet, desde la carpeta paquetes) ---
+".venv\Scripts\python.exe" -c "import flask, waitress, openpyxl" >nul 2>nul
+if errorlevel 1 (
+  echo Instalando dependencias...
+  ".venv\Scripts\python.exe" -m pip install --no-index --find-links paquetes -r requirements.txt
+  ".venv\Scripts\python.exe" -c "import flask, waitress, openpyxl" >nul 2>nul
+  if errorlevel 1 (
+    echo Instalando desde internet...
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+  )
+  ".venv\Scripts\python.exe" -c "import flask, waitress, openpyxl" >nul 2>nul
+  if errorlevel 1 (
+    echo.
+    echo  No se pudieron instalar las dependencias.
+    echo  Verifique la conexion a internet o consulte al area de sistemas.
+    pause
+    exit /b
+  )
 )
 ".venv\Scripts\python.exe" app.py
 pause

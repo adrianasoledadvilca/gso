@@ -101,3 +101,5 @@ datos/gso.db      base de datos (se crea sola al iniciar)
 
 Si el sistema no arrancó solo, escribir en la terminal: `GSO_SIN_NAVEGADOR=1 python app.py`.
 Los datos quedan guardados mientras exista el codespace; al borrarlo se pierden.
+
+**Sin internet o con la red bloqueada:** la carpeta `paquetes/` trae las dependencias para Windows (Python 3.10 a 3.15). `INICIAR_WINDOWS.bat` las instala desde ahí sin conectarse; solo si falta alguna intenta descargarla.
